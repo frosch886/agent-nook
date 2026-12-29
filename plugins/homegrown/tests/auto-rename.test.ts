@@ -30,6 +30,35 @@ for (const [name, rows, isHandNamed, expected] of cases) {
   })
 }
 
+const wake = '<wake reason="mention" current-time="2026-12-29T03:45:09Z">hello</wake>'
+const spawn = '<relay from="coordinator" session="s" reason="spawn">hello</relay>'
+const relay = '<relay from="coordinator" session="s">hello</relay>'
+
+const threadCases: [string, string, object, Row[], string][] = [
+  ['a new thread is renamed as the first step', wake, { kind: 'bridge' }, [], 'as your first step'],
+  ['an older thread is asked only on a topic change', wake, { kind: 'bridge' }, [reply], 'clearly different topic'],
+  ['a new thread is renamed whatever its origin', wake, { kind: 'task-notification' }, [], 'as your first step'],
+  ['a wrapped coordinator start is renamed first', `Note\n<coordinator-relay>\n${spawn}`, { kind: 'task-notification' }, [], 'as your first step'],
+  ['a thread started by the coordinator is renamed first', spawn, { kind: 'task-notification' }, [], 'as your first step'],
+  ['a later coordinator message adds no note', relay, { kind: 'task-notification' }, [reply], ''],
+]
+
+for (const [name, text, origin, rows, expected] of threadCases) {
+  test(name, async ($, on) => {
+    let note = ''
+    on('session.id', () => ({ value: 'test-session' }))
+    on('session.messages', () => ({ value: rows }))
+    on('store.get', () => ({ value: undefined }))
+    on('prompt.submit', (_, e) => {
+      note = (e.context ?? []).join()
+      return { text: e.text }
+    })
+    await $.prompt.submit({ text, wait: false, origin } as never)
+    if (expected) expect(note).toContain(expected)
+    else expect(note).toEqual('')
+  })
+}
+
 for (const [kind, stored] of [['composer', 1], ['plugin', 0]] as const) {
   test(`/rename from ${kind} marks the title as set by hand: ${stored}`, async ($, on) => {
     const keys: string[] = []
