@@ -1,0 +1,5 @@
+interface:
+  display_name: "Conventional Branch"
+  short_description: "Name and create Git branches"
+  icon_small: "../../assets/icon-light.svg"
+  icon_large: "../../assets/icon-light.svg"

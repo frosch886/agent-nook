@@ -6,13 +6,16 @@ Skills and the commits they were imported from:
 
 - `gitmoji`: `ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b`
   https://github.com/github/awesome-copilot/tree/ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b/skills/gitmoji
+- `conventional-branch`: `a6405c5ab8117129833de10e0637aea54dabbc5f`
+  https://github.com/github/awesome-copilot/tree/a6405c5ab8117129833de10e0637aea54dabbc5f/skills/conventional-branch
 
 No release tags were available at import. The LICENSE is copied unchanged. The `gitmoji` SKILL.md is changed to follow the
 commit style of Sebastián Ramírez (tiangolo) in FastAPI, Typer and SQLModel: a
 capital first word, no scope, Unicode emoji only, backticks around code names,
 and his emoji choices for CI, ignore files, assets, people and releases. It also adds
 rules for apps and packages, settings, new features and deletions. Its
-`references/gitmoji-reference.md` is copied unchanged. Agent Nook adds plugin manifests and Codex skill display metadata.
+`references/gitmoji-reference.md` is copied unchanged. The `conventional-branch`
+SKILL.md is copied unchanged. Agent Nook adds plugin manifests and Codex skill display metadata.
 This is unofficial packaging, not endorsed by GitHub.
 
 This is a pinned copy, not an automatically synchronized dependency.
