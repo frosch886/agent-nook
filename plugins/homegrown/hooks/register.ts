@@ -7,17 +7,9 @@ const HOW =
 const NEW_SESSION_NOTE =
   'Note from the homegrown mod, which the user set up: this session has no chosen title yet, so ' + HOW
 
-const NEW_THREAD_NOTE =
-  'Note from the homegrown mod, which the user set up: this Claude project thread has no chosen title yet, so as your first step, ' +
-  'before any other work, invoke the homegrown:rename-session skill once and set the title with mcp__hearthbot__rename_thread. ' +
-  'Choose the title from the request. Then carry on as usual, without mentioning the rename.'
-
 const TOPIC_NOTE =
   'Note from the homegrown mod, which the user set up: only if this message moves the session to a clearly different topic ' +
   'that its title does not cover, ' + HOW + ' A follow-up or a side question is not a new topic. Otherwise ignore this note.'
-
-const isThreadMessage = (text: string) => /^\s*<wake\s/.test(text)
-const isThreadSpawn = (text: string) => /^\s*<relay\s[^>]*\breason="spawn"/.test(text)
 
 const handNamedKey = (id: string) => `hand-named:${id}`
 
@@ -55,17 +47,14 @@ export const register: Register = (on) => {
 
   on('prompt.submit', async ($, e, next) => {
     const isTyped = e.origin.kind === 'composer' || e.origin.kind === 'bridge'
-    const isSpawn = !isTyped && isThreadSpawn(e.text)
-    if (!isSpawn && (!isTyped || e.isMeta)) return next(e)
-    if (e.command || e.turnId) return next(e)
+    if (!isTyped || e.command || e.isMeta || e.turnId) return next(e)
     if (await $.store.get(handNamedKey(await $.session.id()))) return next(e)
 
     const rows = await $.session.messages()
     const isOld = rows.some(
       (row) => row.role === 'assistant' || row.text.startsWith('This session is being continued'),
     )
-    const newNote = isSpawn || isThreadMessage(e.text) ? NEW_THREAD_NOTE : NEW_SESSION_NOTE
-    return next({ ...e, context: [...(e.context ?? []), isOld ? TOPIC_NOTE : newNote] })
+    return next({ ...e, context: [...(e.context ?? []), isOld ? TOPIC_NOTE : NEW_SESSION_NOTE] })
   })
 
   on('turn.complete', ($, e, next) => {
