@@ -19,6 +19,7 @@ export const register: Register = (on) => {
       name: 'rename_session',
       description:
         'Rename the current session. The new title applies as soon as this reply ends. Use only when no other tool can rename the session. ' +
+        'It does not change the title of a Claude project thread: use mcp__hearthbot__rename_thread there. ' +
         'Load the homegrown:rename-session skill before calling this tool. Titles follow the form `Topic: Outcome`, four to eight words.',
       inputSchema: {
         type: 'object',
