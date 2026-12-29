@@ -1,0 +1,11 @@
+{
+  "name": "astral",
+  "displayName": "Astral",
+  "version": "0.1.0",
+  "description": "Astral's uv, ruff and ty skills, plus the ty language server. Unofficial packaging by Agent Nook.",
+  "author": {
+    "name": "Astral Software Inc. and OpenAI"
+  },
+  "homepage": "https://github.com/astral-sh/agent-plugins",
+  "license": "MIT"
+}

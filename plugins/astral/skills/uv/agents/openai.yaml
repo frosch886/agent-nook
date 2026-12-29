@@ -1,0 +1,5 @@
+interface:
+  display_name: "uv"
+  short_description: "Manage Python projects and packages"
+  icon_small: "../../assets/icon-light.svg"
+  icon_large: "../../assets/icon-light.svg"

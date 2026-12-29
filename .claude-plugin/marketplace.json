@@ -43,6 +43,12 @@
       "displayName": "FantasyPros",
       "source": "./plugins/fantasypros",
       "description": "FantasyPros' official MCP server for fantasy rankings, projections, and league advice."
+    },
+    {
+      "name": "astral",
+      "displayName": "Astral",
+      "source": "./plugins/astral",
+      "description": "Astral's official skills for uv, ruff and ty."
     }
   ]
 }

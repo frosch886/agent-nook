@@ -1,0 +1,5 @@
+interface:
+  display_name: "ty"
+  short_description: "Type check Python"
+  icon_small: "../../assets/icon-light.svg"
+  icon_large: "../../assets/icon-light.svg"
