@@ -8,6 +8,7 @@ const reply: Row = { role: 'assistant', text: 'hi', toolUses: [] }
 const goal: Row = { role: 'user', text: '<command-name>/goal</command-name>', toolUses: [] }
 const calls = (tool: string): Row => ({ role: 'assistant', text: '', toolUses: [{ tool, tool_use_id: 't', input: {} }] })
 const named = calls('mcp__homegrown__rename_session')
+const namedCloud = calls('mcp__claude-code-remote__set_session_title')
 const namedThread = calls('mcp__hearthbot__rename_thread')
 
 const cases: [string, Row[], boolean, string][] = [
@@ -15,6 +16,7 @@ const cases: [string, Row[], boolean, string][] = [
   ['a slash command alone does not make a session old', [restart], false, 'no chosen title yet'],
   ['a session that opened with a command and got a reply is still asked for a title', [goal, reply], false, 'no chosen title yet'],
   ['a named session is asked only on a topic change', [named, reply], false, 'clearly different topic'],
+  ['a named cloud session is asked only on a topic change', [namedCloud, reply], false, 'clearly different topic'],
   ['a compacted session counts as older', [summary], false, 'clearly different topic'],
   ['a title set by hand is left alone', [reply], true, ''],
 ]

@@ -20,7 +20,11 @@ const isThreadMessage = (text: string) => /^\s*<wake\s/.test(text)
 const isThreadSpawn = (text: string) => /(^|\n)\s*<relay\s[^>]*\breason="spawn"/.test(text)
 
 const RENAME_SKILL = 'homegrown:rename-session'
-const RENAME_TOOLS = ['mcp__homegrown__rename_session', 'mcp__hearthbot__rename_thread']
+const RENAME_TOOLS = [
+  'mcp__homegrown__rename_session',
+  'mcp__hearthbot__rename_thread',
+  'mcp__claude-code-remote__set_session_title',
+]
 
 const handNamedKey = (id: string) => `hand-named:${id}`
 
@@ -31,6 +35,7 @@ export const register: Register = (on) => {
       description:
         'Rename the current session. The new title applies as soon as this reply ends. Use only when no other tool can rename the session. ' +
         'It does not change the title of a Claude project thread: use mcp__hearthbot__rename_thread there. ' +
+        'Nor does it change the title the Claude app shows for a cloud session: use mcp__claude-code-remote__set_session_title there. ' +
         'Load the homegrown:rename-session skill before calling this tool. Titles follow the form `Topic: Outcome`, four to eight words.',
       inputSchema: {
         type: 'object',

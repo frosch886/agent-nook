@@ -35,9 +35,12 @@ Examples:
 Use the safest native mechanism available in the current harness:
 
 1. In a Claude project thread, use the thread's own rename tool, `mcp__hearthbot__rename_thread`. A thread's title is separate from the title of the session that runs it, so a session rename tool or `/rename` leaves the thread's title unchanged. If the tool is deferred, load it first.
-2. Otherwise, if the harness exposes a callable tool for renaming the current session, use it.
-3. If renaming is available only through a user-entered command, provide the exact command for the user to run.
-4. If no rename mechanism is available, provide the proposed title and concise manual instructions.
+2. In a cloud session, use `mcp__claude-code-remote__set_session_title` on the current session. The Claude app shows a title kept on the server, which `mcp__homegrown__rename_session` and `/rename` leave unchanged. If the tool is deferred, load it first.
+3. Otherwise, if the harness exposes a callable tool for renaming the current session, use it. In a local session, that is `mcp__homegrown__rename_session`.
+4. If renaming is available only through a user-entered command, provide the exact command for the user to run.
+5. If no rename mechanism is available, provide the proposed title and concise manual instructions.
+
+When the user runs this skill, call the rename tool in that turn. An earlier rename, or a `Session renamed to` message, does not count.
 
 Never edit internal session databases, metadata files, or application state directly. Do not claim the rename succeeded unless the harness confirms it.
 
