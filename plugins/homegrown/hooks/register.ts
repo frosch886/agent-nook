@@ -19,6 +19,9 @@ const TOPIC_NOTE =
 const isThreadMessage = (text: string) => /^\s*<wake\s/.test(text)
 const isThreadSpawn = (text: string) => /(^|\n)\s*<relay\s[^>]*\breason="spawn"/.test(text)
 
+const RENAME_SKILL = 'homegrown:rename-session'
+const RENAME_TOOLS = ['mcp__homegrown__rename_session', 'mcp__hearthbot__rename_thread']
+
 const handNamedKey = (id: string) => `hand-named:${id}`
 
 export const register: Register = (on) => {
@@ -57,15 +60,17 @@ export const register: Register = (on) => {
     const isTyped = e.origin.kind === 'composer' || e.origin.kind === 'bridge'
     const isThread = isThreadMessage(e.text) || (!isTyped && isThreadSpawn(e.text))
     if (!isThread && (!isTyped || e.isMeta)) return next(e)
-    if (e.command || e.turnId) return next(e)
+    if (e.turnId || e.command?.name === RENAME_SKILL) return next(e)
     if (await $.store.get(handNamedKey(await $.session.id()))) return next(e)
 
     const rows = await $.session.messages()
-    const isOld = rows.some(
-      (row) => row.role === 'assistant' || row.text.startsWith('This session is being continued'),
+    const isNamed = rows.some(
+      (row) =>
+        row.text.startsWith('This session is being continued') ||
+        row.toolUses.some((use) => RENAME_TOOLS.includes(use.tool) && !use.isError),
     )
     const newNote = isThread ? NEW_THREAD_NOTE : NEW_SESSION_NOTE
-    return next({ ...e, context: [...(e.context ?? []), isOld ? TOPIC_NOTE : newNote] })
+    return next({ ...e, context: [...(e.context ?? []), isNamed ? TOPIC_NOTE : newNote] })
   })
 
   on('turn.complete', ($, e, next) => {
